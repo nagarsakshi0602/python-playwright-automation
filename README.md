@@ -1,4 +1,3 @@
-# python-playwright-automation
 # Playwright Python Automation Framework
 
 ## Overview

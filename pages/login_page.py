@@ -4,6 +4,7 @@ class LoginPage(BasePage):
     USERNAME = "#user-name"
     PASSWORD = "#password"
     LOGIN_BUTTON = "#login-button"
+    ERROR_MESSAGE = "[data-test='error']"
 
     def enter_username(self, username):
         self.fill(self.USERNAME, username)
@@ -19,3 +20,5 @@ class LoginPage(BasePage):
         self.enter_password(password)
         self.click_login()
 
+    def get_error_message(self):
+        return self.get_text(self.ERROR_MESSAGE)

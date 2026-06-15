@@ -1,21 +1,45 @@
 import logging
+from pathlib import Path
 
+_framework_logger = None
 
-def get_logger(name):
+def get_logger(name=None):
+    global _framework_logger
 
-    logger = logging.getLogger(name)
+    if _framework_logger is None:
+        logger = logging.getLogger("Framework")
 
-    if not logger.handlers:
+        if not logger.handlers:
+            logger.setLevel(logging.INFO)
+            logger.propagate = False
 
-        logger.setLevel(logging.INFO)
+            formatter = logging.Formatter(
+                "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+            )
 
-        formatter = logging.Formatter(
-            "%(asctime)s - %(levelname)s - %(message)s"
-        )
+            handler = logging.StreamHandler()
+            handler.setFormatter(formatter)
 
-        handler = logging.StreamHandler()
-        handler.setFormatter(formatter)
+            # File
 
-        logger.addHandler(handler)
+            log_dir = Path("artifacts/logs")
+            log_dir.mkdir(
+                parents=True,
+                exist_ok=True
+            )
 
-    return logger
+            file_handler = logging.FileHandler(
+                log_dir / "automation.log",
+                mode="w"
+            )
+
+            file_handler.setFormatter(formatter)
+
+            logger.addHandler(handler)
+            logger.addHandler(file_handler)
+            _framework_logger = logger
+
+    if name:
+        return _framework_logger.getChild(name)
+
+    return _framework_logger

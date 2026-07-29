@@ -18,3 +18,10 @@ The primary goal of this framework is to demonstrate the design and implementati
 
 * Playwright
 * PyTest
+
+## Execution commands
+pytest
+pytest -m smoke
+pytest -m regression
+pytest --env qa
+pytest --env qa -n 4

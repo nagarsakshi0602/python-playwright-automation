@@ -1,6 +1,8 @@
 import logging
 from pathlib import Path
 
+from utils.artifact_manager import get_log_file
+
 _framework_logger = None
 
 def get_logger(name=None):
@@ -29,7 +31,7 @@ def get_logger(name=None):
             )
 
             file_handler = logging.FileHandler(
-                log_dir / "automation.log",
+                get_log_file(),
                 mode="w"
             )
 

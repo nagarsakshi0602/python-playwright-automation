@@ -1,6 +1,9 @@
+from datetime import datetime
+
 import pytest
 from pathlib import Path
 
+from utils.artifact_manager import get_screenshot_path
 from utils.logger import get_logger
 
 logger = get_logger("PageFixture")
@@ -16,21 +19,15 @@ def page(context, request):
         and request.node.rep_call.failed
     ):
 
-        screenshot_dir = Path(
-            "artifacts/screenshots"
-        )
-
-        screenshot_dir.mkdir(
-            parents=True,
-            exist_ok=True
-        )
+        screenshot_dir = get_screenshot_path(request.node.name)
 
         page.screenshot(
-            path=screenshot_dir /
-            f"{request.node.name}.png"
+            path=str(screenshot_dir)
         )
+
         logger.info(f"Screenshot captured for {request.node.name}")
-        logger.info("Closing page")
+
+    logger.info("Closing page")
 
 
     page.close()

@@ -1,0 +1,6 @@
+{
+  "base_url": "http://saucedemo.com",
+  "browser" : "chrome",
+  "headless" : false
+}
+

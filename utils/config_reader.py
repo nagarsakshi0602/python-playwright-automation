@@ -18,3 +18,6 @@ class ConfigReader:
 
     def is_headless(self):
         return self.data["headless"]
+
+    def get_api_base_url(self):
+        return self.data["base_api_url"]

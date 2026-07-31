@@ -6,9 +6,9 @@ from utils.logger import get_logger
 
 logger = get_logger("BrowserFixture")
 @pytest.fixture
-def browser(config):
+def browser(config, playwright):
 
-    with sync_playwright() as playwright:
+    #with sync_playwright() as playwright:
         logger.info(
             f"Launching browser: {config.get_browser()}"
         )

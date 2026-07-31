@@ -1,6 +1,11 @@
 {
   "base_url": "http://saucedemo.com",
   "browser" : "chrome",
-  "headless" : false
+  "headless" : false,
+  "base_api_url": "https://automationintesting.online",
+  "api_admin_user": {
+    "username": "admin",
+    "password": "password"
+  }
 }
 
